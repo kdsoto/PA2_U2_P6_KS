@@ -38,8 +38,10 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     @Override
     public void delete(Integer id) {
         // remove se utiliza para eliminar una entidad de la base de datos. Si el estudiante con el id proporcionado no existe, no se hará nada.
-        this.em.remove(this.read(id));
-       
+       Estudiante estudiante = this.read(id);
+       if (estudiante != null) {
+        this.em.remove(estudiante);
+       }
     }
 
 }
