@@ -5,10 +5,12 @@ INSERT INTO estudiante(
     est_genero,
     est_fecha_nacimiento
 )
-VALUES(
+SELECT
     nextval('seq_estudiante'),
     'Kevin',
     'Tene',
     'Masculino',
     '1999-12-17'
+WHERE NOT EXISTS (
+    SELECT 1 FROM estudiante WHERE est_nombre = 'Kevin' AND est_apellido = 'Tene'
 );
