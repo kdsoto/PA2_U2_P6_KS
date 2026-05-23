@@ -1,5 +1,7 @@
 package com.uce.edu.ec.application.service;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.repository.EstudianteRepository;
 
@@ -32,5 +34,24 @@ public class EstudianteService {
     public void eliminar(Integer id) {
         // Lógica para eliminar un estudiante por su ID
         this.estudianteRepository.delete(id);
+    }
+
+    public List<Estudiante> listarTodos() {
+        // Lógica para listar todos los estudiantes
+        return this.estudianteRepository.findall();
+    }
+
+    public Iterable<Estudiante> buscarPorNombre(String nombre) {
+        // Lógica para buscar estudiantes por su nombre
+        return this.estudianteRepository.findByNombre(nombre);
+    }
+
+    public Estudiante buscarPorCedula(String cedula) {
+        // Lógica para buscar estudiantes por su cédula
+        Estudiante estudiante = this.estudianteRepository.findByCedula(cedula);
+        if (estudiante == null) {
+            throw new RuntimeException("No se encontró ningún estudiante con la cédula: " + cedula);
+        }
+        return estudiante;
     }
 }

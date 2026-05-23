@@ -1,16 +1,20 @@
 package com.uce.edu.ec.infraestructure.repository;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.repository.EstudianteRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 // La anotación @ApplicationScoped indica que esta clase es un bean de ámbito de aplicación, lo que significa que se creará una única instancia de esta clase y se compartirá en toda la aplicación. Esto es útil para los repositorios, ya que generalmente no necesitan mantener estado específico de la sesión o del usuario.
 @Transactional
+// La anotación @Transactional indica que los métodos de esta clase deben ejecutarse dentro de una transacción. Esto es importante para garantizar la integridad de los datos al realizar operaciones de creación, lectura, actualización o eliminación en la base de datos. Si alguna operación falla, la transacción se revertirá automáticamente, asegurando que la base de datos permanezca en un estado consistente.
 public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     // Principal gestor que gestiona e implementa los métodos definidos en la interfaz EstudianteRepository para realizar operaciones CRUD en la entidad Estudiante.
@@ -42,6 +46,30 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
        if (estudiante != null) {
         this.em.remove(estudiante);
        }
+    }
+
+    @Override
+    public List<Estudiante> findall() {
+        // createQuery se utiliza para crear una consulta JPQL (Java Persistence Query Language) que selecciona todos los estudiantes de la base de datos. El resultado se devuelve como una lista de objetos Estudiante.
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> findByNombre(String nombre) {
+        // createQuery se utiliza para crear una consulta JPQL que selecciona estudiantes cuyo nombre coincide con el parámetro proporcionado. El resultado se devuelve como una lista de objetos Estudiante.
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1", Estudiante.class);
+        myQuery.setParameter("nombre1", nombre);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public Estudiante findByCedula(String cedula) {
+        // createQuery se utiliza para crear una consulta JPQL que selecciona estudiantes cuya cédula coincide con el parámetro proporcionado. El resultado se devuelve como una lista de objetos Estudiante.
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula1", Estudiante.class);
+        myQuery.setParameter("cedula1", cedula);
+        //return myQuery.getSingleResult();
+        return myQuery.getResultStream().findFirst().orElse(null);
     }
 
 }

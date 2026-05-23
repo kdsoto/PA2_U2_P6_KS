@@ -1,5 +1,7 @@
 package com.uce.edu.ec.domain.repository;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Estudiante;
 
 public interface EstudianteRepository {
@@ -8,4 +10,7 @@ public interface EstudianteRepository {
     Estudiante read(Integer id);
     void update(Estudiante estudiante);
     void delete(Integer id);
+    public List<Estudiante> findall();
+    public List<Estudiante> findByNombre(String nombre);
+    public Estudiante findByCedula(String cedula);
 }
