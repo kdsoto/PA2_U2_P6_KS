@@ -39,6 +39,12 @@ public class Profesor {
     @Column(name = "pro_fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
+    @Column(name = "pro_materia")
+    private String materia;
+
+    @Column(name = "pro_email", unique = true)
+    private String email;
+
     // GETTERS Y SETTERS
 
     public Integer getId() {
@@ -79,6 +85,22 @@ public class Profesor {
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public String getMateria() {
+        return materia;
+    }
+
+    public void setMateria(String materia) {
+        this.materia = materia;
+    }
+    
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
 }

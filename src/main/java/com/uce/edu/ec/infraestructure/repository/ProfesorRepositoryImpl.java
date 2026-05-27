@@ -1,5 +1,7 @@
 package com.uce.edu.ec.infraestructure.repository;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Profesor;
 import com.uce.edu.ec.domain.repository.ProfesorRepository;
 
@@ -10,7 +12,7 @@ import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Transactional
-public class ProfesorRepositoryImpl implements ProfesorRepository{
+public class ProfesorRepositoryImpl implements ProfesorRepository {
     @Inject
     private EntityManager em;
 
@@ -37,5 +39,44 @@ public class ProfesorRepositoryImpl implements ProfesorRepository{
         if (profesor != null) {
             this.em.remove(profesor);
         }
+    }
+
+    @Override
+    public java.util.List<Profesor> findAll() {
+        return this.em.createQuery("SELECT p FROM Profesor p", Profesor.class).getResultList();
+    }
+
+    @Override
+    public java.util.List<Profesor> findByNombre(String nombre) {
+        return this.em.createQuery("SELECT p FROM Profesor p WHERE p.nombre = :nombre", Profesor.class)
+                .setParameter("nombre", nombre)
+                .getResultList();
+    }
+
+    @Override
+    public Profesor findByEmail(String email) {
+
+        try {
+
+            return this.em.createQuery(
+                    "SELECT p FROM Profesor p WHERE LOWER(p.email) = LOWER(:email)",
+                    Profesor.class)
+                    .setParameter("email", email)
+                    .getSingleResult();
+
+        } catch (jakarta.persistence.NoResultException e) {
+
+            return null;
+        }
+    }
+
+    @Override
+    public List<Profesor> findByMateria(String materia) {
+
+        return this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE LOWER(p.materia) = LOWER(:materia)",
+                Profesor.class)
+                .setParameter("materia", materia)
+                .getResultList();
     }
 }

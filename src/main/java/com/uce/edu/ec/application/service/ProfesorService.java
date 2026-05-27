@@ -26,4 +26,21 @@ public class ProfesorService {
     public void eliminar(Integer id) {
         this.profesorRepository.delete(id);
     }
+
+    public java.util.List<Profesor> listarTodos() {
+        return this.profesorRepository.findAll();
+    }
+
+    public java.util.List<Profesor> buscarPorNombre(String nombre) {
+        return this.profesorRepository.findByNombre(nombre);
+    }
+
+    public Profesor buscarPorEmail(String email) {
+        return this.profesorRepository.findByEmail(email);
+    }
+
+    public java.util.List<Profesor> buscarPorMateria(String materia) {
+        return this.profesorRepository.findByMateria(materia);
+    }
+
 }

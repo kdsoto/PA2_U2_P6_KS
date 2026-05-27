@@ -12,5 +12,6 @@ public interface EstudianteRepository {
     void delete(Integer id);
     public List<Estudiante> findall();
     public List<Estudiante> findByNombre(String nombre);
-    public Estudiante findByCedula(String cedula);
+    public Estudiante
+     findByCedula(String cedula);
 }
