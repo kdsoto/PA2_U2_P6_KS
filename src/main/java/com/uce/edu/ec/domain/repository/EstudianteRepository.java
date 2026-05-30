@@ -19,4 +19,5 @@ public interface EstudianteRepository {
     List<Estudiante> selectByGeneroTyped(String nombre);
     List<Estudiante> buscarPorRangoFecha(LocalDate inicio, LocalDate fin);
     Long contar();
+    List<Estudiante> seleccionarTodosNative();
 }

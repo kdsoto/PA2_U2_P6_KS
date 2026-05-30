@@ -1,12 +1,8 @@
 package com.uce.edu.ec;
 
 import java.time.LocalDate;
-
 import com.uce.edu.ec.application.service.EstudianteService;
 import com.uce.edu.ec.application.service.ProfesorService;
-import com.uce.edu.ec.domain.model.Estudiante;
-import com.uce.edu.ec.domain.model.Profesor;
-
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -32,17 +28,8 @@ public class Main {
 
             System.out.println("Coneccion a la base de datos");
 
-            System.out.println("Buscar por genero");
-            this.estudianteService.buscarPorGenero("Masculino").forEach(System.out::println);
-
-            System.out.println("Buscar por genero con TypedQuery");
-            this.estudianteService.buscarPorGeneroTyped("Masculino").forEach(System.out::println);
-
-            System.out.println("Buscar por rango de fecha");
-            this.estudianteService.buscarPorRangoFecha(LocalDate.of(1999, 11, 17), LocalDate.of(2023, 12, 31)).forEach(System.out::println);
-            
-            System.out.println("Contar estudiantes: "+this.estudianteService.contarEstudiantes());
-            
+            System.out.println("Select todos los estudiantes");  
+            this.estudianteService.seleccionarTodosNative().forEach(System.out::println);
             return 0;
         }
 

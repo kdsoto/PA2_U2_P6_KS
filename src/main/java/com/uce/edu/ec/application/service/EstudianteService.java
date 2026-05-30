@@ -75,4 +75,9 @@ public class EstudianteService {
         // Lógica para contar el número total de estudiantes
         return this.estudianteRepository.contar();
     }
+
+    public List<Estudiante> seleccionarTodosNative() {
+        // Lógica para seleccionar todos los estudiantes utilizando una consulta nativa
+        return this.estudianteRepository.seleccionarTodosNative();
+    }
 }
