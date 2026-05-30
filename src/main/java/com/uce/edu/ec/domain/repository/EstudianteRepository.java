@@ -1,5 +1,6 @@
 package com.uce.edu.ec.domain.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.uce.edu.ec.domain.model.Estudiante;
@@ -13,5 +14,9 @@ public interface EstudianteRepository {
     public List<Estudiante> findall();
     public List<Estudiante> findByNombre(String nombre);
     public Estudiante
-     findByCedula(String cedula);
+    findByCedula(String cedula);
+    List<Estudiante> selectByGenero(String genero);
+    List<Estudiante> selectByGeneroTyped(String nombre);
+    List<Estudiante> buscarPorRangoFecha(LocalDate inicio, LocalDate fin);
+    Long contar();
 }

@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -13,6 +15,15 @@ import jakarta.persistence.Table;
 @Entity
 // Table sirve para especificar el nombre de la tabla en la base de datos
 @Table(name = "estudiante")
+// NamedQuery sirve para definir una consulta JPQL con nombre que se puede reutilizar en toda la aplicación
+@NamedQueries({
+    @NamedQuery(name = "Estudiante.findByGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+    @NamedQuery(name = "Estudiante.findByApellido", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
+    @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
+    @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e ")
+
+})
+
 public class Estudiante {
 
     // Cada atributo de la clase se mapea a una columna de la tabla de la base de

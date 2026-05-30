@@ -1,5 +1,6 @@
 package com.uce.edu.ec.application.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.uce.edu.ec.domain.model.Estudiante;
@@ -53,5 +54,25 @@ public class EstudianteService {
             throw new RuntimeException("No se encontró ningún estudiante con la cédula: " + cedula);
         }
         return estudiante;
+    }
+
+    public List<Estudiante> buscarPorGenero(String genero) {
+        // Lógica para buscar estudiantes por su género
+        return this.estudianteRepository.selectByGenero(genero);
+    }
+
+    public List<Estudiante> buscarPorGeneroTyped(String genero) {
+        // Lógica para buscar estudiantes por su género utilizando TypedQuery
+        return this.estudianteRepository.selectByGeneroTyped(genero);
+    }
+
+    public List<Estudiante> buscarPorRangoFecha(LocalDate inicio, LocalDate fin) {
+        // Lógica para buscar estudiantes por un rango de fechas
+        return this.estudianteRepository.buscarPorRangoFecha(inicio, fin);
+    }
+
+    public Long contarEstudiantes() {
+        // Lógica para contar el número total de estudiantes
+        return this.estudianteRepository.contar();
     }
 }
