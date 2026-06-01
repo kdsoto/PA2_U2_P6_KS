@@ -21,4 +21,12 @@ public interface ProfesorRepository {
 
     List<Profesor> findByMateria(String materia);
 
+    List<Profesor> findByEspecialidad(String especialidad);
+
+    List<Profesor> findByApellido(String apellido);
+
+    List<Profesor> buscarMayores28();
+
+    Long contar();
+
 }

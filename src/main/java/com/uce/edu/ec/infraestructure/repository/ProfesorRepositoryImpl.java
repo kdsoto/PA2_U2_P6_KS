@@ -8,6 +8,7 @@ import com.uce.edu.ec.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -79,4 +80,34 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
                 .setParameter("materia", materia)
                 .getResultList();
     }
+
+    @Override
+    public List<Profesor> findByEspecialidad(String especialidad) {
+        TypedQuery<Profesor> myQuery = this.em.createNamedQuery("Profesor.findByEspecialidad", Profesor.class);
+        myQuery.setParameter("especialidad", especialidad);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> findByApellido(String apellido) {
+        TypedQuery<Profesor> myQuery = this.em.createNamedQuery("Profesor.findByApellido", Profesor.class);
+        myQuery.setParameter("apellido", apellido);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> buscarMayores28() {
+        TypedQuery<Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarMayores28", Profesor.class);
+        // Calcular la fecha límite para profesores mayores de 28 años
+        java.time.LocalDate fechaLimite = java.time.LocalDate.now().minusYears(28);
+        myQuery.setParameter("fechaLimite", fechaLimite);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public Long contar() {
+        TypedQuery<Long> myQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
+        return myQuery.getSingleResult();
+    }
 }
+

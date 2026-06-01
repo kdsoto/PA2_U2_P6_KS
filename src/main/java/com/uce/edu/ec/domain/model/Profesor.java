@@ -1,29 +1,29 @@
 package com.uce.edu.ec.domain.model;
 
 import java.time.LocalDate;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+        @NamedQuery(name = "Profesor.findByEspecialidad", query = "SELECT p FROM Profesor p WHERE p.especialidad = :especialidad"),
+        @NamedQuery(name = "Profesor.findByApellido", query = "SELECT p FROM Profesor p WHERE p.apellido = :apellido"),
+        @NamedQuery(name = "Profesor.buscarMayores28", query = "SELECT p FROM Profesor p WHERE p.fechaNacimiento <= :fechaLimite"),
+        @NamedQuery(name = "Profesor.contar", query = "SELECT COUNT(p) FROM Profesor p ")
+})
 public class Profesor {
 
     @Id
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "seq_profesor_generador"
-    )
-    @SequenceGenerator(
-        name = "seq_profesor_generador",
-        sequenceName = "seq_profesor",
-        allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_profesor_generador")
+    @SequenceGenerator(name = "seq_profesor_generador", sequenceName = "seq_profesor", allocationSize = 1)
     @Column(name = "pro_id")
     private Integer id;
 
@@ -94,13 +94,19 @@ public class Profesor {
     public void setMateria(String materia) {
         this.materia = materia;
     }
-    
+
     public String getEmail() {
         return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    @Override
+    public String toString() {
+        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", especialidad=" + especialidad + ", fechaNacimiento="
+                + fechaNacimiento + ", materia=" + materia + ", email=" + email + "]";
     }
 
 }

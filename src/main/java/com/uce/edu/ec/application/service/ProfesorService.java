@@ -43,4 +43,19 @@ public class ProfesorService {
         return this.profesorRepository.findByMateria(materia);
     }
 
+    public java.util.List<Profesor> buscarPorEspecialidad(String especialidad) {
+        return this.profesorRepository.findByEspecialidad(especialidad);
+    }
+
+    public java.util.List<Profesor> buscarPorApellido(String apellido) {
+        return this.profesorRepository.findByApellido(apellido);
+    }
+
+    public java.util.List<Profesor> buscarMayores28() {
+        return this.profesorRepository.buscarMayores28();
+    }
+
+    public Long contarProfesores() {
+        return this.profesorRepository.contar();
+    }
 }
