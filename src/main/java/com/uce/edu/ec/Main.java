@@ -28,20 +28,10 @@ public class Main {
 
             System.out.println("Coneccion a la base de datos");
 
-            // Busca por especialidad
-            System.out.println("Profesores con especialidad en Matemáticas:");
-            profesorService.buscarPorEspecialidad("Matemáticas").forEach(System.out::println);
-
-            // Busca por apellido
-            System.out.println("Profesores con apellido 'García':");
-            profesorService.buscarPorApellido("García").forEach(System.out::println);
-
-            // Busca profesores mayores de 28 años
-            System.out.println("Profesores mayores de 28 años:");
-            profesorService.buscarMayores28().forEach(System.out::println);
-
-            // Cuenta el número total de profesores            Long totalProfesores = profesorService.contarProfesores();
-            System.out.println("Número total de profesores: " + profesorService.contarProfesores());
+            //Buscar por nombre Native
+            System.out.println("Buscar por nombre Native:");
+            profesorService.buscarNombreNative("Carlos").forEach(System.out::println);
+            
             return 0;
         }
 

@@ -58,4 +58,9 @@ public class ProfesorService {
     public Long contarProfesores() {
         return this.profesorRepository.contar();
     }
+
+    public java.util.List<Profesor> buscarNombreNative(String nombre) {
+        return this.profesorRepository.buscarNombreNative(nombre);
+    }
+
 }

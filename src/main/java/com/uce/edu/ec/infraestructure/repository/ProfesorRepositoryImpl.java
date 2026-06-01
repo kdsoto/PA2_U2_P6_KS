@@ -8,6 +8,7 @@ import com.uce.edu.ec.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -108,6 +109,14 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
     public Long contar() {
         TypedQuery<Long> myQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
         return myQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> buscarNombreNative(String nombre) {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE LOWER(pro_nombre) = LOWER(:nombre)", Profesor.class);
+        myQuery.setParameter("nombre", nombre);
+        return myQuery.getResultList();
     }
 }
 

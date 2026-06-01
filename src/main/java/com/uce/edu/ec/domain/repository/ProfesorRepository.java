@@ -29,4 +29,6 @@ public interface ProfesorRepository {
 
     Long contar();
 
+    List<Profesor> buscarNombreNative(String nombre);
+
 }
