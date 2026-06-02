@@ -15,12 +15,13 @@ import jakarta.persistence.Table;
 @Entity
 // Table sirve para especificar el nombre de la tabla en la base de datos
 @Table(name = "estudiante")
-// NamedQuery sirve para definir una consulta JPQL con nombre que se puede reutilizar en toda la aplicación
+// NamedQuery sirve para definir una consulta JPQL con nombre que se puede
+// reutilizar en toda la aplicación
 @NamedQueries({
-    @NamedQuery(name = "Estudiante.findByGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
-    @NamedQuery(name = "Estudiante.findByApellido", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
-    @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
-    @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e ")
+        @NamedQuery(name = "Estudiante.findByGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+        @NamedQuery(name = "Estudiante.findByApellido", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
+        @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
+        @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e ")
 
 })
 
@@ -100,9 +101,16 @@ public class Estudiante {
 
     @Override
     public String toString() {
-        return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
-                + ", fechaNacimiento=" + fechaNacimiento + ", cedula=" + cedula + "]";
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("Estudiante: \nId=").append(id);
+        sb.append("\nNombre: ").append(nombre);
+        sb.append(" Apellido: ").append(apellido);
+        sb.append("\nGénero: ").append(genero);
+        sb.append("\nFecha de Nacimiento: ").append(fechaNacimiento);
+        sb.append("\nCédula: ").append(cedula);
+        return sb.toString();
+
     }
 
-    
 }

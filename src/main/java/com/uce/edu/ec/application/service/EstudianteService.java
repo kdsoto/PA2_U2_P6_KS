@@ -80,4 +80,19 @@ public class EstudianteService {
         // Lógica para seleccionar todos los estudiantes utilizando una consulta nativa
         return this.estudianteRepository.seleccionarTodosNative();
     }
+
+    public List<Estudiante> findAllCriteria() {
+        // Lógica para seleccionar todos los estudiantes utilizando Criteria API
+        return this.estudianteRepository.findAllCriteria();
+    }
+
+    public List<Estudiante> findByNombreCriterial(String nombre) {
+        // Lógica para buscar estudiantes por su nombre utilizando Criteria API
+        return this.estudianteRepository.findByNombreCriterial(nombre);
+    }
+
+    public List<Estudiante> findByNombreApellidoCriterial(String nombre, String apellido) {
+        // Lógica para buscar estudiantes por su nombre y apellido utilizando Criteria API
+        return this.estudianteRepository.findByNombreApellidoCriterial(nombre, apellido);
+    }
 }

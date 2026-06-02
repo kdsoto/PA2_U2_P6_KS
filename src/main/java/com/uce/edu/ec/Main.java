@@ -28,10 +28,30 @@ public class Main {
 
             System.out.println("Coneccion a la base de datos");
 
-            //Buscar por nombre Native
-            System.out.println("Buscar por nombre Native:");
-            profesorService.buscarNombreNative("Carlos").forEach(System.out::println);
+            // Find all estudiantes
+            System.out.println("Find all estudiantes");
+            this.estudianteService.listarTodos().forEach(System.out::println);
+            // Find all estudiantes Criterial API
+            System.out.println("Find all estudiantes Criterial API");
+            this.estudianteService.findAllCriteria().forEach(System.out::println);
             
+            // Find estudiantes por nombre 
+            System.out.println("Find estudiantes por nombre using Criteria API");
+            this.estudianteService.findByNombreCriterial("Juan").forEach(System.out::println);
+
+            // Find estudiantes por nombre y apellido
+            // Nombre y apellido
+            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre y Apellido");
+            this.estudianteService.findByNombreApellidoCriterial("Maria", "Perez").forEach(System.out::println);
+            // Nombre null
+            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre null");
+            this.estudianteService.findByNombreApellidoCriterial(null, "Perez").forEach(System.out::println);
+            // Apellido null
+            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Apellido null");
+            this.estudianteService.findByNombreApellidoCriterial("Maria", null).forEach(System.out::println);
+            // Nombre y apellido null
+            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre y Apellido null");
+            this.estudianteService.findByNombreApellidoCriterial(null, null).forEach(System.out::println);
             return 0;
         }
 
