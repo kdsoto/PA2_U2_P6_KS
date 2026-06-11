@@ -1,8 +1,10 @@
 package com.uce.edu.ec;
 
-import java.time.LocalDate;
-import com.uce.edu.ec.application.service.EstudianteService;
-import com.uce.edu.ec.application.service.ProfesorService;
+import java.time.LocalDateTime;
+
+import com.uce.edu.ec.application.service.CiudadanoService;
+import com.uce.edu.ec.domain.model.Ciudadano;
+
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -18,41 +20,25 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
-
-        @Inject
-        private ProfesorService profesorService;
-
+        private CiudadanoService ciudadanoService;
         @Override
         public int run(String... args) throws Exception {
 
-            System.out.println("Coneccion a la base de datos");
+        Ciudadano ciud1 = new Ciudadano();
+        ciud1.setCedula("1723456789");
+        ciud1.setNombre("Juan");
+        ciud1.setApellido("Perez");
+        ciud1.setFechaIngreso(LocalDateTime.of(2026,01,05,5,26));
+        this.ciudadanoService.crearCiudadano(ciud1);
 
-            // Find all estudiantes
-            System.out.println("Find all estudiantes");
-            this.estudianteService.listarTodos().forEach(System.out::println);
-            // Find all estudiantes Criterial API
-            System.out.println("Find all estudiantes Criterial API");
-            this.estudianteService.findAllCriteria().forEach(System.out::println);
-            
-            // Find estudiantes por nombre 
-            System.out.println("Find estudiantes por nombre using Criteria API");
-            this.estudianteService.findByNombreCriterial("Juan").forEach(System.out::println);
+        Ciudadano ciud2 = new Ciudadano();
+        ciud2.setCedula("1723456780");
+        ciud2.setNombre("Maria");
+        ciud2.setApellido("Gomez");
+        ciud2.setFechaIngreso(LocalDateTime.of(2026,01,05,5,26));
+        this.ciudadanoService.crearCiudadano(ciud2);
 
-            // Find estudiantes por nombre y apellido
-            // Nombre y apellido
-            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre y Apellido");
-            this.estudianteService.findByNombreApellidoCriterial("Maria", "Perez").forEach(System.out::println);
-            // Nombre null
-            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre null");
-            this.estudianteService.findByNombreApellidoCriterial(null, "Perez").forEach(System.out::println);
-            // Apellido null
-            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Apellido null");
-            this.estudianteService.findByNombreApellidoCriterial("Maria", null).forEach(System.out::println);
-            // Nombre y apellido null
-            System.out.println("Find estudiantes por nombre y apellido usando Criteria API - Nombre y Apellido null");
-            this.estudianteService.findByNombreApellidoCriterial(null, null).forEach(System.out::println);
-            return 0;
+        return 0;
         }
 
     }
