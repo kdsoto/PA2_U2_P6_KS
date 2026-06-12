@@ -13,10 +13,10 @@ import jakarta.persistence.Table;
 @Table(name = "ciudadano")
 public class Ciudadano {
 
+    
+    @Id
     @SequenceGenerator(name = "seq_ciudadano_generador", sequenceName = "seq_ciudadano", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_ciudadano")
-
-    @Id
     @Column(name = "ciud_id")
     private Integer id;
     @Column(name = "ciud_cedula")

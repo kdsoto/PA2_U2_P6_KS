@@ -3,7 +3,11 @@ package com.uce.edu.ec;
 import java.time.LocalDateTime;
 
 import com.uce.edu.ec.application.service.CiudadanoService;
+import com.uce.edu.ec.application.service.CredencialService;
+import com.uce.edu.ec.application.service.ProfesorService;
 import com.uce.edu.ec.domain.model.Ciudadano;
+import com.uce.edu.ec.domain.model.Credencial;
+import com.uce.edu.ec.domain.model.Profesor;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -21,24 +25,30 @@ public class Main {
 
         @Inject
         private CiudadanoService ciudadanoService;
+
+        @Inject
+        private ProfesorService profesorService;
+
+        @Inject
+        private CredencialService credencialService;
+
         @Override
         public int run(String... args) throws Exception {
 
-        Ciudadano ciud1 = new Ciudadano();
-        ciud1.setCedula("1723456789");
-        ciud1.setNombre("Juan");
-        ciud1.setApellido("Perez");
-        ciud1.setFechaIngreso(LocalDateTime.of(2026,01,05,5,26));
-        this.ciudadanoService.crearCiudadano(ciud1);
+            Credencial c = new Credencial();
+            c.setCodigo("PROF-001");
+            c.setFechaEmision("2026-06-12");
 
-        Ciudadano ciud2 = new Ciudadano();
-        ciud2.setCedula("1723456780");
-        ciud2.setNombre("Maria");
-        ciud2.setApellido("Gomez");
-        ciud2.setFechaIngreso(LocalDateTime.of(2026,01,05,5,26));
-        this.ciudadanoService.crearCiudadano(ciud2);
+            credencialService.guardar(c);
 
-        return 0;
+            Profesor p = new Profesor();
+            p.setNombre("Carlos");
+            p.setApellido("Lopez");
+            p.setCredencial(c);
+
+            profesorService.guardar(p);
+
+            return 0;
         }
 
     }

@@ -15,10 +15,10 @@ import jakarta.persistence.Table;
 @Table(name = "empleado")
 public class Empleado {
 
+    
+    @Id
     @SequenceGenerator(name = "seq_empleado_generador", sequenceName = "seq_empleado", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_empleado")
-
-    @Id
     @Column(name = "empl_id")
     private Integer id;
     @Column(name = "empl_salario")

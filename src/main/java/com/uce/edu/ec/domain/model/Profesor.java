@@ -6,8 +6,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -44,6 +46,10 @@ public class Profesor {
 
     @Column(name = "pro_email", unique = true)
     private String email;
+
+    @OneToOne
+    @JoinColumn(name = "pro_cre_id")
+    private Credencial credencial;
 
     // GETTERS Y SETTERS
 
@@ -103,9 +109,18 @@ public class Profesor {
         this.email = email;
     }
 
+    public Credencial getCredencial() {
+        return credencial;
+    }
+
+    public void setCredencial(Credencial credencial) {
+        this.credencial = credencial;
+    }
+
     @Override
     public String toString() {
-        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", especialidad=" + especialidad + ", fechaNacimiento="
+        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", especialidad=" + especialidad
+                + ", fechaNacimiento="
                 + fechaNacimiento + ", materia=" + materia + ", email=" + email + "]";
     }
 
