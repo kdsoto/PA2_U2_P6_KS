@@ -1,5 +1,6 @@
 package com.uce.edu.ec.application.service;
 
+import java.time.LocalDateTime;
 import com.uce.edu.ec.domain.model.Profesor;
 import com.uce.edu.ec.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -10,6 +11,17 @@ public class ProfesorService {
 
     @Inject
     private ProfesorRepository profesorRepository;
+
+    @Inject
+    private CredencialService credencialService;
+
+    public void crearProfesor(Profesor profesor) {
+        Profesor prof = new Profesor();
+        prof.setNombre("Carlos");
+        prof.setApellido("Lopez");
+        prof.setFechaNacimiento(LocalDateTime.now().minusYears(30));
+        this.credencialService.crearProfesor(prof);
+    }
 
     public void guardar(Profesor profesor) {
         this.profesorRepository.create(profesor);

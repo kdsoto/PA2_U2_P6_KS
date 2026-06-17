@@ -35,18 +35,12 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            Credencial c = new Credencial();
-            c.setCodigo("PROF-001");
-            c.setFechaEmision("2026-06-12");
+            Profesor profesor = new Profesor();
+            profesor.setNombre("Maicol");
+            profesor.setApellido("Sanchez");
+            this.credencialService.crearProfesor(profesor);
 
-            credencialService.guardar(c);
 
-            Profesor p = new Profesor();
-            p.setNombre("Carlos");
-            p.setApellido("Lopez");
-            p.setCredencial(c);
-
-            profesorService.guardar(p);
 
             return 0;
         }

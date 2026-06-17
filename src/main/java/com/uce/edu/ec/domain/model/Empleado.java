@@ -1,6 +1,8 @@
 package com.uce.edu.ec.domain.model;
 
 import java.time.LocalDateTime;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,7 +28,7 @@ public class Empleado {
     @Column(name = "empl_fecha_ingreso")
     private LocalDateTime fechaIngreso;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "empl_ciudadano")
     private Ciudadano ciudadano;
 

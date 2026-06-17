@@ -1,6 +1,9 @@
 package com.uce.edu.ec.domain.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -39,7 +42,7 @@ public class Profesor {
     private String especialidad;
 
     @Column(name = "pro_fecha_nacimiento")
-    private LocalDate fechaNacimiento;
+    private LocalDateTime fechaNacimiento;
 
     @Column(name = "pro_materia")
     private String materia;
@@ -47,7 +50,7 @@ public class Profesor {
     @Column(name = "pro_email", unique = true)
     private String email;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "pro_cre_id")
     private Credencial credencial;
 
@@ -85,11 +88,11 @@ public class Profesor {
         this.especialidad = especialidad;
     }
 
-    public LocalDate getFechaNacimiento() {
+    public LocalDateTime getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+    public void setFechaNacimiento(LocalDateTime fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
