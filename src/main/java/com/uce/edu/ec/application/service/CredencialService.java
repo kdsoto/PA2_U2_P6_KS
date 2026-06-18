@@ -1,11 +1,8 @@
 package com.uce.edu.ec.application.service;
 
-import java.time.LocalDateTime;
-
 import com.uce.edu.ec.domain.model.Credencial;
 import com.uce.edu.ec.domain.model.Profesor;
 import com.uce.edu.ec.domain.repository.CredencialRepository;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 

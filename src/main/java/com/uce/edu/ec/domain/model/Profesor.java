@@ -1,6 +1,5 @@
 package com.uce.edu.ec.domain.model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.CascadeType;
