@@ -29,18 +29,6 @@ public class Main {
 
     public static class App implements QuarkusApplication {
 
-        @Inject
-        private CiudadanoService ciudadanoService;
-
-        @Inject
-        private ProfesorService profesorService;
-
-        @Inject
-        private CredencialService credencialService;
-
-        @Inject
-        private ClienteService clienteService;
-
         @Override
         public int run(String... args) throws Exception {
 
@@ -90,8 +78,6 @@ public class Main {
 
             cliente2.setPedidos(pd2);
 
-            this.clienteService.crearCliente(cliente);
-            this.clienteService.crearCliente(cliente2);
 
             return 0;
         }
