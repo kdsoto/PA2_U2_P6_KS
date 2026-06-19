@@ -8,8 +8,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -35,9 +33,6 @@ public class Materia {
     private Integer numeroCreditos;
 
     @ManyToMany(mappedBy = "materias", cascade = CascadeType.PERSIST)
-    @JoinTable(name = "alumno_materia",
-            joinColumns = @JoinColumn(name = "alma_id_materia"),
-            inverseJoinColumns = @JoinColumn(name = "alma_id_alumno"))
     private List<Alumno> alumnos;
 
 }

@@ -31,7 +31,7 @@ public class Alumno {
     @Column(name = "alu_nombre")
     private String nombre;
 
-    @ManyToMany(mappedBy = "alumnos", cascade = CascadeType.PERSIST)
+        @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(name = "alumno_materia",
             joinColumns = @JoinColumn(name = "alu_id"),
             inverseJoinColumns = @JoinColumn(name = "mat_id"))
