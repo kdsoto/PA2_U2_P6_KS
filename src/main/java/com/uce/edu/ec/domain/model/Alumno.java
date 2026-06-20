@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,10 +16,12 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Getter
 @Setter
 @Entity
+@ToString(exclude = "materias")
 @Table(name = "alumno")
 public class Alumno {
 
@@ -31,7 +34,8 @@ public class Alumno {
     @Column(name = "alu_nombre")
     private String nombre;
 
-        @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    //JOIN TABLE PARA LA RELACION MUCHOS A MUCHOS ENTRE ALUMNO Y MATERIA
     @JoinTable(name = "alumno_materia",
             joinColumns = @JoinColumn(name = "alu_id"),
             inverseJoinColumns = @JoinColumn(name = "mat_id"))

@@ -3,9 +3,10 @@ package com.uce.edu.ec;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.uce.edu.ec.application.service.AutorService;
-import com.uce.edu.ec.domain.model.Autor;
-import com.uce.edu.ec.domain.model.Libro;
+import com.uce.edu.ec.application.service.AlumnoService;
+import com.uce.edu.ec.application.service.MateriaService;
+import com.uce.edu.ec.domain.model.Alumno;
+import com.uce.edu.ec.domain.model.Materia;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -22,54 +23,47 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private AutorService autorService;
+        private AlumnoService alumnoService;
+
+        @Inject
+        private MateriaService materiaService;
 
         @Override
         public int run(String... args) throws Exception {
+            /*Alumno al1= new Alumno();
+            al1.setNombre("Juan Perez");
 
-            Autor autor1 = new Autor();
-            autor1.setNombre("Gabriel García Márquez");
-            autor1.setNacionalidad("Colombiana");
+            Alumno al2= new Alumno();
+            al2.setNombre("Maria Gomez");
 
-            Autor autor2 = new Autor();
-            autor2.setNombre("Mario Vargas Llosa");
-            autor2.setNacionalidad("Peruana");
+            Materia m1 = new Materia();
+            m1.setNombre("Matematica");
+            m1.setNumeroCreditos(4);
 
-            Libro libro1 = new Libro();
-            libro1.setTitulo("Cien años de soledad");
-            libro1.setAnioPublicacion(1967);
+            Materia m2 = new Materia();
+            m2.setNombre("Programacion Avanzada II");
+            m2.setNumeroCreditos(5);
 
-            Libro libro2 = new Libro();
-            libro2.setTitulo("El otoño del patriarca");
-            libro2.setAnioPublicacion(1975);
+            Materia m3 = new Materia();
+            m3.setNombre("Base de Datos");
+            m3.setNumeroCreditos(3);
 
-            Libro libro3 = new Libro();
-            libro3.setTitulo("La ciudad y los perros");
-            libro3.setAnioPublicacion(1963);
+            List<Materia> materiasAlumno1 = List.of(m1, m2);
+            al1.setMaterias(materiasAlumno1);
 
-            List<Libro> librosAutor1 = new ArrayList<>();
-            librosAutor1.add(libro1);
-            librosAutor1.add(libro2);
-            autor1.setLibros(librosAutor1);
+            List<Materia> materiasAlumno2 = List.of(m2, m3);
+            al2.setMaterias(materiasAlumno2);
 
-            List<Libro> librosAutor2 = new ArrayList<>();
-            librosAutor2.add(libro3);
-            autor2.setLibros(librosAutor2);
+            this.alumnoService.insertarAlumnos(List.of(al1, al2));
+            this.alumnoService.imprimirAlumnosConMaterias();*/
 
-            List<Autor> autoresLibro1 = new ArrayList<>();
-            autoresLibro1.add(autor1);
-            libro1.setAutores(autoresLibro1);
+            Materia mat = this.materiaService.buscarMateria(101);
 
-            List<Autor> autoresLibro2 = new ArrayList<>();
-            autoresLibro2.add(autor1);
-            libro2.setAutores(autoresLibro2);
+            mat.getAlumnos().forEach(System.out::println);
 
-            List<Autor> autoresLibro3 = new ArrayList<>();
-            autoresLibro3.add(autor2);
-            libro3.setAutores(autoresLibro3);
+            Alumno alu = this.alumnoService.buscarAlumnoPorId(51);
 
-            this.autorService.crearAutor(autor1);
-            this.autorService.crearAutor(autor2);
+            alu.getMaterias().forEach(System.out::println);
 
             return 0;
         }
