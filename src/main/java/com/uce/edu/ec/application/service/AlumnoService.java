@@ -3,7 +3,6 @@ package com.uce.edu.ec.application.service;
 import java.util.List;
 
 import com.uce.edu.ec.domain.model.Alumno;
-import com.uce.edu.ec.domain.model.Materia;
 import com.uce.edu.ec.domain.repository.AlumnoRepsitory;
 
 import jakarta.enterprise.context.ApplicationScoped;

@@ -1,20 +1,12 @@
 package com.uce.edu.ec.domain.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import java.util.ArrayList;
-import java.util.List;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.SequenceGenerator;
-import lombok.Getter;
-import lombok.Setter;
+import java.util.*;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "libro")
+@ToString(exclude = "autores")
 @Getter
 @Setter
 public class Libro {
@@ -31,6 +23,6 @@ public class Libro {
     @Column(name = "lib_anio_publicacion")
     private int anioPublicacion;
 
-    @ManyToMany(mappedBy = "libros")
-    private List<Autor> autores = new ArrayList<>();
+    @ManyToMany(mappedBy = "libros", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Autor> autores;
 }

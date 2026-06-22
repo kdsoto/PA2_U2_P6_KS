@@ -1,25 +1,16 @@
 package com.uce.edu.ec.domain.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Getter
 @Setter
 @Entity
 @Table(name = "autor")
+@ToString(exclude = "libros")
 public class Autor {
 
     @Id
@@ -34,12 +25,12 @@ public class Autor {
     @Column(name = "aut_nacionalidad")
     private String nacionalidad;
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "autor_libro",
-            joinColumns = @JoinColumn(name = "id_autor"),
-            inverseJoinColumns = @JoinColumn(name = "id_libro")
+            joinColumns = @JoinColumn(name = "aut_id"),
+            inverseJoinColumns = @JoinColumn(name = "lib_id")
     )
-    private List<Libro> libros = new ArrayList<>();
+    private List<Libro> libros;
 
 }
