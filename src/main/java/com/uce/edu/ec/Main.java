@@ -1,19 +1,13 @@
 package com.uce.edu.ec;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
-
-import com.uce.edu.ec.application.service.AlumnoService;
-import com.uce.edu.ec.application.service.AutorService;
-import com.uce.edu.ec.application.service.LibroService;
-import com.uce.edu.ec.application.service.MateriaService;
-import com.uce.edu.ec.domain.model.Alumno;
-import com.uce.edu.ec.domain.model.Autor;
-import com.uce.edu.ec.domain.model.Libro;
-import com.uce.edu.ec.domain.model.Materia;
-
-import io.quarkus.runtime.Quarkus;
-import io.quarkus.runtime.QuarkusApplication;
+import com.uce.edu.ec.taller.application.service.CuentaService;
+import com.uce.edu.ec.taller.application.service.TranferenciaService;
+import com.uce.edu.ec.taller.domain.model.Cuenta;
+import com.uce.edu.ec.taller.domain.model.Transferencia;
+import io.quarkus.runtime.*;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 
@@ -27,59 +21,59 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private LibroService libroService;
+        private CuentaService cuentaService;
 
         @Inject
-        private AutorService autorService;
+        private TranferenciaService transferenciaService;
 
         @Override
         public int run(String... args) throws Exception {
 
-            Libro l1 = new Libro();
-            l1.setTitulo("El Principito");
-            l1.setAnioPublicacion(1996);
+            Cuenta cuenta1 = new Cuenta();
+            cuenta1.setNombre("Juan");
+            cuenta1.setApellido("Perez");
+            cuenta1.setNumeroCuenta(000000001);
+            cuenta1.setSaldo(new BigDecimal("1500"));
 
-            Libro l2 = new Libro();
-            l2.setTitulo("El Alquimista");
-            l2.setAnioPublicacion(1988);
+            Cuenta cuenta2 = new Cuenta();
+            cuenta2.setNombre("Maria");
+            cuenta2.setApellido("Lopez");
+            cuenta2.setNumeroCuenta(000000002);
+            cuenta2.setSaldo(new BigDecimal("800"));
 
-            Libro l3 = new Libro();
-            l3.setTitulo("El Señor de los Anillos");
-            l3.setAnioPublicacion(1954);
+            this.cuentaService.crearCuenta(cuenta1);
+            this.cuentaService.crearCuenta(cuenta2);
 
-            this.libroService.crearLibro(l1);
-            this.libroService.crearLibro(l2);
-            this.libroService.crearLibro(l3);
+            Transferencia transferencia = new Transferencia();
+            transferencia.setMonto(new BigDecimal("250"));
+            transferencia.setFecha(LocalDate.now());
 
-            Autor a1 = new Autor();
-            a1.setNombre("Antoine de Saint-Exupéry");
-            a1.setNacionalidad("Francesa");
+            transferencia.setCuentaOrigen(cuenta1);
+            transferencia.setCuentaDestino(cuenta2);
 
-            Autor a2 = new Autor();
-            a2.setNombre("Paulo Coelho");
-            a2.setNacionalidad("Brasileña");
+            this.transferenciaService.realizarTransferencia(transferencia);
 
-            List<Libro> librosAutor1 = List.of(l1);
-            a1.setLibros(librosAutor1);
+            cuenta1.setTransferenciasEnviadas(List.of(transferencia));
+            cuenta2.setTransferenciasRecibidas(List.of(transferencia));
 
-            List<Libro> librosAutor2 = List.of(l2, l3);
-            a2.setLibros(librosAutor2);
+            System.out.println("Cuentas creadas exitosamente.");
 
-            this.autorService.crearAutor(a1);
-            this.autorService.crearAutor(a2);
-
-            Libro libroBuscado = this.libroService.buscarLibro(l1.getId());
-            if (libroBuscado != null) {
-                System.out.println("Libro: " + libroBuscado.getTitulo() + ", Año: " + libroBuscado.getAnioPublicacion());
-                System.out.println("Autores del libro:");
+            List<Transferencia> transferencias = cuenta1.getTransferenciasEnviadas();
+            for (Transferencia t : transferencias) {
+                System.out.println(t);
             }
 
-            Autor autor = this.autorService.buscarAutor(a1.getId());
-            if (autor != null) {
-                System.out.println("Autor: " + autor.getNombre() + ", Nacionalidad: " + autor.getNacionalidad());
-                System.out.println("Libros del autor:");
+            List<Transferencia> transferenciasRecibidas = cuenta2.getTransferenciasRecibidas();
+            for (Transferencia t : transferenciasRecibidas) {
+                System.out.println(t);
             }
 
+            System.out.println("Transferencia realizada exitosamente.");
+            List<Cuenta> cuentas = List.of(cuenta1, cuenta2);
+            for (Cuenta c : cuentas) {
+                System.out.println(c);
+            }
+            System.out.println("Cuentas y transferencia creadas exitosamente.");
             return 0;
         }
     }
