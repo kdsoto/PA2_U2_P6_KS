@@ -14,7 +14,30 @@ public class CuentaService {
     private CuentaRepository cuentaRepository;
 
     public void crearCuenta(Cuenta cuenta) {
-        this.cuentaRepository.crearCuenta(cuenta);
+
+        if (cuentaRepository.existeNumeroCuenta(cuenta.getNumeroCuenta())) {
+            throw new RuntimeException("El número de cuenta ya existe.");
+        }
+
+        cuentaRepository.crearCuenta(cuenta);
+
+        System.out.println("Cuenta creada correctamente.");
     }
+
+    public Cuenta buscarPorNumeroCuenta(Integer numeroCuenta) {
+        return cuentaRepository.obtenerCuentaPorNumero(numeroCuenta);
+    }
+
+    public void actualizarCuenta(Cuenta cuenta) {
+        if (!cuentaRepository.existeNumeroCuenta(cuenta.getNumeroCuenta())) {
+            throw new RuntimeException("La cuenta no existe.");
+        }
+
+        cuentaRepository.actualizarCuenta(cuenta);
+
+        System.out.println("Cuenta actualizada correctamente.");
+    }
+
+    
 
 }
